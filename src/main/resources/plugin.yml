@@ -1,0 +1,15 @@
+name: ServerMenu
+version: 1.0.0
+main: ru.example.servermenu.ServerMenuPlugin
+api-version: '1.21'
+commands:
+  menu:
+    description: Открыть меню сервера
+    usage: /menu
+  menureload:
+    description: Перезагрузить конфиг
+    usage: /menureload
+    permission: servermenu.reload
+permissions:
+  servermenu.reload:
+    default: op
