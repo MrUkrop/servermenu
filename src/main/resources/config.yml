@@ -1,0 +1,143 @@
+# ===== ГЛАВНОЕ МЕНЮ =====
+main:
+  title: "&8Меню сервера"
+  rows: 3
+  items:
+    privileges:
+      slot: 11
+      material: EXPERIENCE_BOTTLE
+      name: "&6Привилегии"
+      lore:
+        - "&7Посмотреть и получить привилегии"
+      open: "privileges"
+    kits:
+      slot: 13
+      material: CHEST
+      name: "&aКиты"
+      lore:
+        - "&7Получить кит по своей привилегии"
+      open: "kits"
+    exchange:
+      slot: 15
+      material: EMERALD
+      name: "&bОбменник ресурсов"
+      lore:
+        - "&7Обменять ресурсы на валюту"
+      open: "exchange"
+    close:
+      slot: 22
+      material: BARRIER
+      name: "&cЗакрыть"
+      lore: []
+      action: CLOSE
+
+# ===== ПРИВИЛЕГИИ =====
+privileges:
+  title: "&8Привилегии"
+  rows: 3
+  items:
+    vip:
+      slot: 11
+      material: GOLD_INGOT
+      name: "&6VIP"
+      lore:
+        - "&7Даёт доступ к VIP-китам"
+      command: "lp user %player% parent add vip"
+    premium:
+      slot: 13
+      material: DIAMOND
+      name: "&bPREMIUM"
+      lore:
+        - "&7Расширенные возможности"
+      command: "lp user %player% parent add premium"
+    deluxe:
+      slot: 15
+      material: NETHER_STAR
+      name: "&dDELUXE"
+      lore:
+        - "&7Максимум возможностей"
+      command: "lp user %player% parent add deluxe"
+
+# ===== КИТЫ (кулдаун 1 день) =====
+kits:
+  title: "&8Киты"
+  rows: 3
+  cooldown-seconds: 86400
+  items:
+    starter:
+      slot: 10
+      material: CHEST
+      name: "&aСтартовый кит"
+      lore:
+        - "&7Доступен всем"
+        - "&7Кулдаун: 1 день"
+      permission: ""
+      commands:
+        - "give %player% bread 16"
+        - "give %player% stone_sword 1"
+        - "give %player% stone_pickaxe 1"
+    vip:
+      slot: 12
+      material: GOLD_INGOT
+      name: "&6VIP-кит"
+      lore:
+        - "&7Только для VIP"
+        - "&7Кулдаун: 1 день"
+      permission: "group.vip"
+      commands:
+        - "give %player% iron_sword 1"
+        - "give %player% iron_helmet 1"
+        - "give %player% iron_chestplate 1"
+        - "give %player% iron_leggings 1"
+        - "give %player% iron_boots 1"
+        - "give %player% bread 32"
+    premium:
+      slot: 14
+      material: DIAMOND
+      name: "&bPREMIUM-кит"
+      lore:
+        - "&7Только для PREMIUM"
+        - "&7Кулдаун: 1 день"
+      permission: "group.premium"
+      commands:
+        - "give %player% diamond_sword 1"
+        - "give %player% diamond_helmet 1"
+        - "give %player% diamond_chestplate 1"
+        - "give %player% diamond_leggings 1"
+        - "give %player% diamond_boots 1"
+        - "give %player% golden_apple 8"
+    deluxe:
+      slot: 16
+      material: NETHER_STAR
+      name: "&dDELUXE-кит"
+      lore:
+        - "&7Только для DELUXE"
+        - "&7Кулдаун: 1 день"
+      permission: "group.deluxe"
+      commands:
+        - "give %player% netherite_sword 1"
+        - "give %player% diamond_helmet 1"
+        - "give %player% diamond_chestplate 1"
+        - "give %player% diamond_leggings 1"
+        - "give %player% diamond_boots 1"
+        - "give %player% enchanted_golden_apple 16"
+
+# ===== ОБМЕННИК =====
+exchange:
+  title: "&8Обменник ресурсов"
+  rows: 3
+  input-slot: 10
+  info-slot: 13
+  confirm-slot: 16
+  currency-name: "монет"
+  reward-command: "eco give %player% %amount%"
+  rates:
+    DIAMOND: 100
+    IRON_INGOT: 15
+    GOLD_INGOT: 30
+    EMERALD: 25
+    COAL: 5
+    COPPER_INGOT: 3
+    REDSTONE: 4
+    LAPIS_LAZULI: 8
+    NETHERITE_INGOT: 1000
